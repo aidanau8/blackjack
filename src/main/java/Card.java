@@ -41,4 +41,32 @@ public class Card {
     public void flip() {
         this.faceUp = !this.faceUp;
     }
+
+    // Get the points for this card
+    public int getPointValue() {
+
+        // A face-down card gives zero points
+        if (!this.faceUp) {
+            return 0;
+        }
+
+        switch (this.value) {
+
+            // Convert a number from String to int
+            case "2", "3", "4", "5", "6", "7", "8", "9", "10":
+                return Integer.parseInt(this.value);
+
+            // Jack, Queen and King give 10 points
+            case "J", "Q", "K":
+                return 10;
+
+            // Ace gives 11 points
+            case "A":
+                return 11;
+
+            // Stop if the card value is unknown
+            default:
+                throw new IllegalArgumentException("Unknown card value");
+        }
+    }
 }
